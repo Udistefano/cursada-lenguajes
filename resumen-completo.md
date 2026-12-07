@@ -72,7 +72,23 @@ Razón: son **técnicas**, no identidades. Yo puedo hacer una implementación de
 - **Compilar** = partiendo de un lenguaje, **emitir código en otro lenguaje**. Si después lo ejecutás, es tema tuyo.
 - ⚠️ *"No hay nada que diga que un compilador es más rápido que un intérprete, ni que un lenguaje compilado es mejor que uno interpretado. Son solamente técnicas."*
 
+
+/
+
+
 ### La Montañita (LA pregunta del examen)
+
+
+
+
+<img width="1468" height="680" alt="image" src="https://github.com/user-attachments/assets/0a2e6b5a-617f-4bb1-a41a-68ddd6046a41" />
+
+
+
+<img width="1510" height="374" alt="image" src="https://github.com/user-attachments/assets/c0be9fee-1f3a-4700-a639-0b969a9fccb9" />
+
+
+
 
 💎 *"Explicar la montañita en tus palabras"*.
 
@@ -204,6 +220,9 @@ Aplicado a nosotros:
 - El **léxico** (scanner) usa reglas tan simples que es una **gramática regular** (el nivel más chico; ¡hasta una regexp lo resolvería! — énfasis del profe en "reg").
 - La **sintaxis** (parser) necesita **recursión y memoria** (ej: contar niveles de anidación en `1 + (2 * (3 + 1))`) → **gramática libre de contexto**, un nivel arriba en la jerarquía.
 
+<img width="582" height="426" alt="image" src="https://github.com/user-attachments/assets/76b08dfc-162e-4bfe-a2a5-b31dce6532d5" />
+
+
 💎 Conclusión de la lámina: *"Hacer un parser va a ser más difícil que hacer un scanner"*.
 
 ### Backus-Naur Form (BNF)
@@ -229,7 +248,15 @@ Vista la naturaleza **jerárquica y recursiva** del problema → **árbol** ("nu
 - ⚠️ *"Es un lindo concepto, pero **tiene poco lugar para optimizaciones**"* — más adelante aparecen otras representaciones (bytecode) que priorizan otras cosas.
 - Necesito **un tipo de nodo por cada tipo de expresión** (unaria, binaria, literal, agrupamiento), y el trabajo del parser es saber qué árbol instanciar y cómo. (En plox: `Expr.py`).
 
+
+<img width="803" height="694" alt="image" src="https://github.com/user-attachments/assets/7069da36-052e-4ffe-8b35-2a275cdaf4da" />
+
+
 ---
+
+
+/
+
 
 ## 6. Parseo (sintaxis)
 
@@ -421,6 +448,13 @@ Por cada scope → un entorno nuevo; cada entorno guarda referencia a su **enclo
   1. ✔ Leer/escribir/comparar al menos 2 valores → asignación, referencias, operadores.
   2. ✔ Memoria arbitraria → cadenas concatenables hasta el infinito.
   3. ✖ **Movernos de un lugar a otro según el estado** → **control de flujo** (lo único que faltaba → tema siguiente).
+
+
+<img width="1633" height="430" alt="image" src="https://github.com/user-attachments/assets/5a8f414e-e72c-40cc-be25-0d61e771cf1e" />
+
+
+/
+
 
 ---
 
@@ -662,6 +696,13 @@ VM.run(chunk)
   - `print <expr>;` → la expresión deja el valor, `OP_PRINT` lo imprime **y lo remueve** → `print 2; print 2; print 2;` no agranda ni achica el stack.
   - Todo programa arranca con un `OP_RETURN` implícito.
 
+
+<img width="880" height="308" alt="image" src="https://github.com/user-attachments/assets/40fda256-8fce-4897-ab82-36bc46930e9f" />
+
+
+/
+
+
 ---
 
 ## 16. Compilando variables y control de flujo
@@ -810,6 +851,11 @@ Las técnicas:
 - **Memoria** = flip-flop: oscilador (reloj) + un OR que se llama a sí mismo (latch) → 💎 *"retener el estado presente, que afecte el estado futuro"*.
 - Procesador + memoria + control de flujo + I/O → computadora. 💎 *"Si tenés un 1 y un 0, y formas de combinarlos, ya tenés compuertas lógicas; y si tenés compuertas lógicas, tenés una computadora"*. Manifestación física indiferente: electricidad, vapor, piedras, lápiz y papel (*"modelos arriba de modelos"*).
 
+
+<img width="1614" height="654" alt="image" src="https://github.com/user-attachments/assets/6eb45ef2-453e-49d9-8b11-5142690595da" />
+
+
+
 ### Teoría de la computación — 3 ramas
 
 | Rama | Pregunta |
@@ -887,6 +933,10 @@ Cómo contarla:
 - 💎 *"Este isomorfismo tan marcado entre gramáticas (lingüística) y modelos computacionales (¡otro campo!) refuerza nuestra idea original: **la computación se descubre, no se inventa**"*.
 - Bonus: analogía **problemas ↔ lenguajes**: `es_primo(157)` no es más que preguntar si la cadena `157` pertenece al lenguaje de los primos. Conocer las herramientas con las que armamos lenguajes sirve para encarar problemas: 💎 *"No siempre tenemos que resolver todo con la herramienta más expresiva"* (¿me alcanza con una máquina de estados? ¿necesito un uso complejo de la memoria?).
 - **Accidentalmente Turing-completo**: sistemas no pensados para programar (juego de la vida, Minecraft, Powerpoint) pueden simular una TM y hacer "cualquier cosa". La manera de comprobar universalidad: **intentar simular una TM en el sistema**. Práctico: con codificar lógica booleana + estado + saltos, alcanza.
+
+
+
+
 
 ### La escalera de expresividad, recapitulada (esqueleto del curso entero)
 
