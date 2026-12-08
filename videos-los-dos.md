@@ -40,6 +40,13 @@ No intentes hacerla de técnica/pureza matemática (no habla de caches ni SIMD).
 
 ### El recorrido (espejo perfecto de la materia)
 
+
+<img width="1239" height="425" alt="image" src="https://github.com/user-attachments/assets/a1d6212f-42b6-4fea-98a4-0a02427d26b4" />
+
+
+/
+
+
 **Parte I — del código al AST:**
 
 | Paso del video | Archivo de CPython | Equivalente en plox (nuestra materia) |
@@ -49,6 +56,15 @@ No intentes hacerla de técnica/pureza matemática (no habla de caches ni SIMD).
 | Definir el nodo de AST nuevo | `Parser/Python.asdl` → enum `operator = Add \| Sub \| ... \| CallPipe` | Expr.py (`BinaryExpr`) |
 | Regenerar parser y compilar | `make regen-pegen` | editar el recursive descent |
 
+
+<img width="1197" height="505" alt="image" src="https://github.com/user-attachments/assets/22a3cceb-40d1-45e7-8ae4-8c5d09ac2a7d" />
+
+
+<img width="1189" height="665" alt="image" src="https://github.com/user-attachments/assets/1c1c0a4e-e434-4cf5-a60b-2e7861dc2527" />
+
+
+/
+
 Detalles buenos para citar:
 - La regla PEG: `pipe: | pipe '|>' sum | sum` — y lo *no trivial*: **dónde enganchar la nueva regla en la jerarquía** (la puso entre `shift_expr` y `sum` para heredar la precedencia correcta). 💡 Es EXACTAMENTE nuestra discusión de precedencia/asociatividad: en CPython, agregar un operador es decidir su altitud en la pila de reglas.
 - PEG = Parsing Expression Grammar: otro miembro de la familia de estrategias de parseo del tema extra (LL, LR, Pratt, recursive descent...). Nota: CPython pre-3.9 usaba un parser LR hand-written y migró a **PEG** justamente para poder extender la gramática así.
@@ -56,13 +72,11 @@ Detalles buenos para citar:
 
 **Parte II — del AST a la ejecución ("where the magic happens"):**
 
-| Paso del video | Archivo | Equivalente del curso |
-|---|---|---|
-| Nuevo opcode `BINARY_PIPE_CALL` | `Lib/opcode.py` | nuestro OpCode enum (OP_ADD...) |
-| Que el compiler lo emita | `Python/compile.c` — switch `binop()` mapea `CallPipe → BINARY_PIPE_CALL` | el emit() del Compiler |
-| **Stack effect: −1** (pop 2, push 1) | `Python/compile.c` — función `stack_effect()` | 💎 nuestra invariante de stack effects (¡el profe la define igual!) |
-| La instrucción en la VM | `Python/ceval.c` — `case TARGET(BINARY_PIPE_CALL): right = POP(); left = TOP(); res = PyObject_CallOneArg(right, left); SET_TOP(res); DISPATCH();` | `while self.ip < len(chunk.bytes): byte = READ(); match byte: ...` — el **while True + switch gigante** |
-| La pila de valores | diagramas del "Value Stack" (`4 - 3` → `1`) | `self.stack` con push/pop |
+
+<img width="1193" height="482" alt="image" src="https://github.com/user-attachments/assets/b919dc5f-521c-41c6-9a8e-bf2f874d81b6" />
+
+
+
 
 Cierre y detalles finales:
 - Compilan CPython modificado y corren: `1 |> double |> double |> double |> double` → `16`. (Con chiste xkcd-303 de "todos los problemas se arreglan recompilando el intérprete".)
