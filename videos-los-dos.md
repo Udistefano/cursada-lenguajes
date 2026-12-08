@@ -88,6 +88,18 @@ Cierre y detalles finales:
 - **La `ceval.c`**: "me fascinó ver que el corazón de Python es lo mismo que construimos nosotros: un loop que lee opcodes y opera sobre una value stack. 💎 *No hay magia* — lo comprobé en el código del lenguaje que más uso".
 - **El MAGIC_NUMBER**: "una detalle que me explotó la cabeza: los .pyc guardan bytecode compilado; si cambiás un opcode, rompen todos los caches — la IR es tan independiente del fuente que necesita *propia versionación*. Eso es lo que ploxb hace en miniatura."
 
+
+<img width="1031" height="390" alt="image" src="https://github.com/user-attachments/assets/bbc7235d-b9a2-49bb-9138-42f804f71535" />
+
+<img width="1378" height="662" alt="image" src="https://github.com/user-attachments/assets/d6e8c2ef-db57-4369-abaa-25677836fa60" />
+
+
+/
+
+
+/
+
+
 ---
 
 ## 3. ⚖️ Cómo se diferencian (y por qué son buen duo)
